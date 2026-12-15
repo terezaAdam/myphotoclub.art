@@ -183,6 +183,7 @@ h1, h2, h3, h4 { margin: 0; }
 }
 .form-note.success { color: #7fc79a; font-weight: 500; }
 .form-note.error { color: #e88a7a; font-weight: 500; }
+.form-consent { flex: 0 0 100%; }
 .form-error { display: block; color: #e88a7a; font-weight: 500; margin-bottom: 4px; }
 .form-note--dark { color: var(--supporting-dark); }
 .waitlist-form--community { margin-top: 36px; max-width: 460px; }
