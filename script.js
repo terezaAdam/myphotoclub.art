@@ -2,6 +2,13 @@ function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+function showFormError(note, message) {
+  if (!note) return;
+  if (note.dataset.original === undefined) note.dataset.original = note.innerHTML;
+  note.innerHTML = '<span class="form-error"></span>' + note.dataset.original;
+  note.querySelector('.form-error').textContent = message;
+}
+
 function handleSubmit(form, event) {
   const nameInput = form.querySelector('input[type="text"]');
   const emailInput = form.querySelector('input[type="email"]');
@@ -12,11 +19,7 @@ function handleSubmit(form, event) {
   if (!name) {
     event.preventDefault();
     form.classList.add('invalid');
-    if (note) {
-      note.textContent = 'Please enter your first name.';
-      note.classList.remove('success');
-      note.classList.add('error');
-    }
+    showFormError(note, 'Please enter your first name.');
     nameInput.focus();
     return;
   }
@@ -24,11 +27,7 @@ function handleSubmit(form, event) {
   if (!isValidEmail(email)) {
     event.preventDefault();
     form.classList.add('invalid');
-    if (note) {
-      note.textContent = 'Please enter a valid email address.';
-      note.classList.remove('success');
-      note.classList.add('error');
-    }
+    showFormError(note, 'Please enter a valid email address.');
     emailInput.focus();
     return;
   }
