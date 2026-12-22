@@ -186,7 +186,7 @@ h1, h2, h3, h4 { margin: 0; }
 .form-consent { flex: 0 0 100%; }
 .form-error { display: block; color: #e88a7a; font-weight: 500; margin-bottom: 4px; }
 .form-note--dark { color: var(--supporting-dark); }
-.waitlist-form--community { margin-top: 36px; max-width: 460px; }
+.community-cta { margin-top: 36px; }
 
 /* ---------- HERO ---------- */
 .hero { background: var(--ink); color: var(--surface); padding: 56px 0 88px; }
@@ -419,14 +419,19 @@ h1, h2, h3, h4 { margin: 0; }
   color: var(--supporting-dark);
 }
 .community-list--single li {
+  padding-left: 40px;
   font-size: 22px;
   line-height: 1.4;
 }
 .community-list li::before {
-  content: "—";
+  content: "";
   position: absolute;
   left: 0;
-  color: var(--accent);
+  top: 3px;
+  width: 26px;
+  height: 26px;
+  /* camera icon, stroke = --accent */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8834a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* ---------- VOICES ---------- */
@@ -686,7 +691,7 @@ h1, h2, h3, h4 { margin: 0; }
   .hero-lead { order: 5; margin-bottom: 20px; }
   .calling-label { order: 6; margin-bottom: 12px; }
   .hero-copy form.waitlist-form { order: 7; margin-bottom: 10px; width: 100%; max-width: none; }
-  .hero-copy .form-note { order: 8; }
+  .hero-copy > .form-note { order: 8; }
   .thanks-inner .hero-title { font-size: 38px; }
   .thanks-inner .hero-rule { margin: 24px auto; max-width: 120px; }
   .essay-question { font-size: 32px; text-align: center; margin: 0 auto; }
@@ -701,7 +706,7 @@ h1, h2, h3, h4 { margin: 0; }
   .founder-text { font-size: 17px; }
   .hero-copy .founding-offer { order: 7; margin-bottom: 12px; }
   .hero-copy form.waitlist-form { order: 8; }
-  .hero-copy .form-note { order: 9; }
+  .hero-copy > .form-note { order: 9; }
   .voices-inner { grid-template-columns: 1fr; gap: 32px; }
   .voices-media { max-width: 320px; }
   .waitlist-form { flex-direction: column; }
